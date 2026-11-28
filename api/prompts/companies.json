@@ -1,0 +1,38 @@
+{
+  "_note": "Hand-written prototype snippets, NOT scraped company data. [NEEDS VERIFICATION] before presenting as factual company intelligence.",
+  "companies": [
+    {
+      "id": "amazon",
+      "label": "Amazon",
+      "culture": "faang",
+      "knowledge": "Interviews lean heavily on the Leadership Principles (Ownership, Customer Obsession, Bias for Action, Dive Deep, Earn Trust). Behavioural answers are expected in STAR format with measurable results. Technical rounds test data structures, algorithms and basic design."
+    },
+    {
+      "id": "google",
+      "label": "Google",
+      "culture": "product",
+      "knowledge": "Technical rounds emphasise algorithmic problem solving, clean communication of your reasoning and handling edge cases. Interviewers value structured thinking out loud and user-impact awareness."
+    },
+    {
+      "id": "startup",
+      "label": "Early-stage startup",
+      "culture": "startup",
+      "knowledge": "Small teams, broad ownership and fast iteration. Candidates are judged on shipped work, learning speed and comfort with ambiguity."
+    },
+    {
+      "id": "service_mnc",
+      "label": "Service MNC (IT services)",
+      "culture": "mnc_service",
+      "knowledge": "Large hiring drives with an aptitude screen followed by technical and HR rounds. Focus is on CS fundamentals, communication, teamwork and adaptability to client projects."
+    }
+  ],
+  "roles": ["SDE-1", "Data Analyst"],
+  "rounds": ["Technical", "HR", "Coding"],
+  "personas": [
+    {"id": "friendly", "label": "Friendly", "blurb": "Warm and encouraging; gives you room to think."},
+    {"id": "strict", "label": "Strict", "blurb": "Precise and demanding; challenges vague answers."},
+    {"id": "interrupter", "label": "Interrupter", "blurb": "Cuts in if you ramble past ~40 seconds."},
+    {"id": "biased", "label": "Biased (simulation)", "blurb": "Simulates a prejudiced interviewer so you can practise composure. Clearly a simulation."}
+  ],
+  "bias_traits": ["tier-3 college", "career gap", "no prior internship"]
+}

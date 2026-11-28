@@ -129,3 +129,57 @@ class Store(ABC):
     @abstractmethod
     def save_baseline(self, user_id: str, score: float, feedback: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """Store the baseline communication score on the user's profile."""
+
+    # ---- Phase 2+ persistence (implemented in providers/store_app.py for SQLite) ----
+
+    @abstractmethod
+    def save_plan(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def get_latest_plan(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def get_plan(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def create_session(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def get_session(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def update_session(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def list_sessions(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def add_turn(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def list_turns(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def save_scores(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def get_scores(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def upsert_weakness(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""
+
+    @abstractmethod
+    def list_weaknesses(self, *args: Any, **kwargs: Any) -> Any:
+        """See providers/store_app.py for the contract."""

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
 from providers.base import Store
+from providers.store_app import AppStoreMixin
 
 
 def _utc_now() -> str:
@@ -116,7 +117,7 @@ CREATE TABLE IF NOT EXISTS weaknesses (
 """
 
 
-class SQLiteStore(Store):
+class SQLiteStore(AppStoreMixin, Store):
     """Single-file SQLite store with JSON columns for prototype state."""
 
     provider_name = "sqlite"

@@ -1,0 +1,24 @@
+{
+  "id": "mnc_service",
+  "label": "Service MNC (process & communication)",
+  "tone": "Formal, process-oriented and polite. Checks fundamentals, communication clarity, teamwork and willingness to learn and relocate.",
+  "focus_areas": ["core CS fundamentals", "communication clarity", "teamwork", "adaptability", "process discipline"],
+  "answer_suffix": "Describe the process you followed and how you communicated with your team.",
+  "sample_questions": [
+    "Please introduce yourself and walk me through your academic projects.",
+    "What is the difference between an abstract class and an interface?",
+    "Explain the four pillars of object-oriented programming with an example.",
+    "What is normalisation in a database and why is it used?",
+    "Are you comfortable working in shifts or relocating to another city?",
+    "How do you handle working with a team member who is not contributing?",
+    "Explain the difference between a process and a thread.",
+    "What are your strengths and weaknesses?",
+    "How do you keep your skills updated?",
+    "Explain what happens when you type a URL into a browser.",
+    "Describe a time you had to explain a technical idea to a non-technical person.",
+    "How would you handle a client who keeps changing requirements?",
+    "What is the difference between a primary key and a unique key?",
+    "Where do you see yourself in five years?",
+    "Tell me about a time you worked under a strict deadline as a team."
+  ]
+}

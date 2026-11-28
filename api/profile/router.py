@@ -5,6 +5,7 @@ from typing import Any, Callable, Dict, Optional
 from fastapi import APIRouter, File, Form, Header, HTTPException, UploadFile
 from pydantic import BaseModel
 
+from auth import make_current_user
 from profile.baseline import score_baseline
 from profile.extract import ExtractionError, extract_pdf_text
 from profile.parser import parse_resume_text
@@ -23,14 +24,7 @@ class BaselineRequest(BaseModel):
 def build_router(get_providers: Callable[[], ProviderRegistry]) -> APIRouter:
     router = APIRouter(prefix="/profile", tags=["profile"])
 
-    def current_user(authorization: Optional[str]) -> Dict[str, Any]:
-        token = (authorization or "").removeprefix("Bearer ").strip()
-        if not token.startswith("demo-token-"):
-            raise HTTPException(status_code=401, detail="Sign in first (missing or invalid token).")
-        user = get_providers().store.get_user(token.removeprefix("demo-token-"))
-        if not user:
-            raise HTTPException(status_code=401, detail="Unknown user for this token.")
-        return user
+    current_user = make_current_user(get_providers)
 
     async def read_text(file: Optional[UploadFile], text: Optional[str]) -> str:
         if file is not None and file.filename:

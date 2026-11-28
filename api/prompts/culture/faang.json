@@ -1,0 +1,24 @@
+{
+  "id": "faang",
+  "label": "FAANG-style (bar-raising)",
+  "tone": "Rigorous and structured. Probes depth, scale, trade-offs and ownership. Expects data-backed answers and leadership-principle stories.",
+  "focus_areas": ["data structures & algorithms", "scalability and trade-offs", "ownership", "leadership principles", "customer obsession"],
+  "answer_suffix": "Include the scale involved and the trade-offs you weighed.",
+  "sample_questions": [
+    "Tell me about a time you took ownership of a problem that was not strictly your job.",
+    "Describe a situation where you had to deliver results with tight deadlines and incomplete information.",
+    "Tell me about a time you disagreed with a teammate and how you resolved it.",
+    "Walk me through the hardest bug you have debugged and what you learned.",
+    "Tell me about a time you simplified something complex for a customer or teammate.",
+    "Describe a decision you made using data rather than intuition.",
+    "How would you design a URL shortener that handles 100 million requests a day?",
+    "What is the time complexity of your favourite data structure operations and when would you avoid it?",
+    "Tell me about a time you failed. What would you do differently?",
+    "Describe a project where you raised the bar for quality.",
+    "How do you prioritise when everything seems urgent?",
+    "Tell me about the most ambitious thing you have built and what you cut.",
+    "How would you find duplicates in a billion records on a laptop?",
+    "Describe a time you went above and beyond for a user.",
+    "Tell me about a time you learned something quickly to unblock your team."
+  ]
+}

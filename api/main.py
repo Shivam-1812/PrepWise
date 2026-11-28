@@ -3,12 +3,17 @@
 from contextlib import asynccontextmanager
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from config import get_settings
+from auth import make_current_user
+from demo_seed import seed_demo
+from interview.router import build_router as build_interview_router
+from planner.router import build_router as build_planner_router
 from profile.router import build_router as build_profile_router
+from report.router import build_router as build_report_router
 from providers import ProviderRegistry, build_providers
 
 settings = get_settings()
@@ -43,6 +48,10 @@ app.add_middleware(
 
 
 app.include_router(build_profile_router(lambda: providers))
+app.include_router(build_planner_router(lambda: providers))
+app.include_router(build_interview_router(lambda: providers))
+app.include_router(build_report_router(lambda: providers))
+_current_user = make_current_user(lambda: providers)
 
 
 class DemoLoginRequest(BaseModel):
@@ -104,3 +113,11 @@ async def llm_test(payload: Optional[LLMTestRequest] = None):
         }
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"LLM provider call failed: {exc}") from exc
+
+
+@app.post("/demo/seed")
+async def demo_seed(authorization: Optional[str] = Header(None)):
+    """Load a finished sample session (profile, plan, report, memory) for the signed-in user."""
+    if settings.app_env != "development":
+        raise HTTPException(status_code=403, detail="Demo seeding is only available in development.")
+    return await seed_demo(providers, _current_user(authorization))

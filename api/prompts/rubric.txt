@@ -1,0 +1,8 @@
+SCORING RUBRIC (0-10, be consistent; same answer must get the same score):
+0-2  Off-topic, empty, or wrong in a way that shows no understanding.
+3-4  Mentions the right area but with major errors or missing the core idea.
+5-6  Partially correct; core idea present but missing key details, trade-offs, complexity or edge cases.
+7-8  Correct and reasonably complete; minor gaps only.
+9-10 Correct, precise, covers trade-offs/edge cases, and is well structured.
+Behavioural questions: judge by STAR structure (Situation, Task, Action, Result) and specificity (own actions, measurable result).
+"correct" must be "true" if score >= 7, "partial" if 4 <= score < 7, otherwise "false".

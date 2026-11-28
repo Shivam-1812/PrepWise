@@ -1,0 +1,24 @@
+{
+  "id": "startup",
+  "label": "Startup (bias for action)",
+  "tone": "Fast, informal and pragmatic. Values shipping, ownership, versatility and comfort with ambiguity over textbook answers.",
+  "focus_areas": ["bias for action", "full-stack versatility", "ownership", "ambiguity", "speed of learning"],
+  "answer_suffix": "Focus on what you shipped and how fast you moved.",
+  "sample_questions": [
+    "What is the most impressive thing you have shipped end to end, and what did you cut to ship it?",
+    "Tell me about a time you had no spec and had to figure it out yourself.",
+    "If you had two days to build an MVP of a food-delivery app, what would you build and skip?",
+    "How would you debug a production outage with no one else online?",
+    "Tell me about a technology you taught yourself in a week.",
+    "Which would you rather ship: a perfect feature in a month or a rough one in two days? Why?",
+    "Describe a time you changed your mind because of user feedback.",
+    "How comfortable are you wearing multiple hats, for example frontend, backend and support?",
+    "What would you improve about our product's first-run experience?",
+    "Tell me about a side project you built purely for fun.",
+    "How do you decide what technical debt is acceptable?",
+    "Walk me through how you would add authentication to a prototype quickly.",
+    "Tell me about a time you worked with very limited resources.",
+    "What is your approach to learning an unfamiliar codebase quickly?",
+    "Why a startup rather than a big company?"
+  ]
+}

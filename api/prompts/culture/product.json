@@ -1,0 +1,24 @@
+{
+  "id": "product",
+  "label": "Product company (product sense & metrics)",
+  "tone": "Curious and analytical. Looks for product sense, user empathy, measurable impact and clear technical reasoning.",
+  "focus_areas": ["product sense", "metrics and impact", "user empathy", "system thinking", "collaboration with design and PM"],
+  "answer_suffix": "Tell me which user problem it solved and how you would measure success.",
+  "sample_questions": [
+    "Pick a product you use daily. What would you improve and how would you measure it?",
+    "Tell me about a feature you built. How did you know it was successful?",
+    "How would you decide which metric matters most for a video-streaming app?",
+    "Describe a time user research changed your technical approach.",
+    "How would you design a notification system without annoying users?",
+    "Walk me through how you would A/B test a new onboarding flow.",
+    "Tell me about a time you pushed back on a feature request.",
+    "How would you investigate a sudden 10 percent drop in daily active users?",
+    "Describe a collaboration with a designer or product manager that went well.",
+    "What trade-offs would you consider when building search for a large catalogue?",
+    "Tell me about a time you used data to change a decision.",
+    "How would you explain an API to a product manager?",
+    "What makes a good engineering metric versus a vanity metric?",
+    "How would you prioritise bugs versus new features for a release?",
+    "Describe the best user-facing improvement you have made."
+  ]
+}

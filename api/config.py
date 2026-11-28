@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     stt_provider: str = "mock"
     tts_provider: str = "browser"
-    code_runner_provider: str = "mock"
+    code_runner_provider: str = "local"
     judge0_api_url: str = "https://judge0-ce.p.rapidapi.com"
     judge0_api_key: str = ""
 

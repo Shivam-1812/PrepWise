@@ -1,0 +1,26 @@
+{
+  "_note": "Hand-curated. The model never invents links. These URLs were written from memory and NOT opened/verified: [NEEDS VERIFICATION] before the demo.",
+  "topics": {
+    "arrays": [{"title": "LeetCode: Array problems", "url": "https://leetcode.com/tag/array/"}, {"title": "NeetCode roadmap", "url": "https://neetcode.io/roadmap"}],
+    "hashing": [{"title": "LeetCode: Hash Table problems", "url": "https://leetcode.com/tag/hash-table/"}],
+    "strings": [{"title": "LeetCode: String problems", "url": "https://leetcode.com/tag/string/"}, {"title": "LeetCode: Sliding Window", "url": "https://leetcode.com/tag/sliding-window/"}],
+    "stacks": [{"title": "LeetCode: Stack problems", "url": "https://leetcode.com/tag/stack/"}],
+    "trees": [{"title": "LeetCode: Tree problems", "url": "https://leetcode.com/tag/tree/"}],
+    "graphs": [{"title": "LeetCode: Graph problems", "url": "https://leetcode.com/tag/graph/"}],
+    "dynamic programming": [{"title": "LeetCode: Dynamic Programming", "url": "https://leetcode.com/tag/dynamic-programming/"}],
+    "oop": [{"title": "Python docs: Classes tutorial", "url": "https://docs.python.org/3/tutorial/classes.html"}],
+    "dbms": [{"title": "UC Berkeley CS186 course site", "url": "https://cs186berkeley.net/"}],
+    "operating systems": [{"title": "OSTEP (free OS textbook)", "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"}],
+    "networks": [{"title": "Beej's Guide to Network Programming", "url": "https://beej.us/guide/bgnet/"}],
+    "system design": [{"title": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer"}],
+    "sql": [{"title": "SQLBolt interactive lessons", "url": "https://sqlbolt.com/"}],
+    "statistics": [{"title": "Khan Academy: Statistics & probability", "url": "https://www.khanacademy.org/math/statistics-probability"}],
+    "python": [{"title": "pandas: 10 minutes to pandas", "url": "https://pandas.pydata.org/docs/user_guide/10min.html"}],
+    "behavioral": [{"title": "Amazon Leadership Principles", "url": "https://www.amazon.jobs/en/principles"}]
+  },
+  "tags": {
+    "communication:filler-words": [{"title": "Toastmasters (public speaking practice)", "url": "https://www.toastmasters.org/"}],
+    "behavioral:weak-star-structure": [{"title": "Amazon Leadership Principles (practise STAR stories)", "url": "https://www.amazon.jobs/en/principles"}],
+    "confidence:low-eye-contact": [{"title": "Toastmasters (practise delivery)", "url": "https://www.toastmasters.org/"}]
+  }
+}

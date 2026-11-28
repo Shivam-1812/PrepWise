@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from config import Settings
 from providers.base import CodeRunner, LLMClient, STTClient, Storage, Store, TTSClient
-from providers.code_runner import MockCodeRunner
+from providers.code_runner import Judge0CodeRunner, LocalCodeRunner, MockCodeRunner
 from providers.llm import AnthropicLLMClient, GeminiLLMClient, MockLLMClient, OpenAILLMClient
 from providers.storage import LocalStorage
 from providers.store import SQLiteStore
@@ -33,12 +33,21 @@ def build_llm_client(settings: Settings) -> LLMClient:
     return MockLLMClient(model=settings.llm_model)
 
 
+def build_code_runner(settings: Settings) -> CodeRunner:
+    provider = settings.code_runner_provider.lower()
+    if provider == "judge0":
+        return Judge0CodeRunner(settings.judge0_api_url, settings.judge0_api_key)
+    if provider == "mock":
+        return MockCodeRunner()
+    return LocalCodeRunner()
+
+
 def build_providers(settings: Settings) -> ProviderRegistry:
     return ProviderRegistry(
         llm=build_llm_client(settings),
         stt=MockSTTClient(),
         tts=BrowserTTSClient(),
-        code_runner=MockCodeRunner(),
+        code_runner=build_code_runner(settings),
         storage=LocalStorage(settings.storage_dir),
         store=SQLiteStore(settings.database_path),
     )
