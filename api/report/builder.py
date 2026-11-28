@@ -77,11 +77,13 @@ async def build_and_store(providers: ProviderRegistry, session: Dict[str, Any]) 
     config = state["config"]
     metrics = agg["breakdown"]["turn_metrics"]
     strengths = [f"Strong on {t}" for t in agg["strong_topics"]]
+    speech_turns_all = [t["evaluation"].get("speech") for t in turns if t["evaluation"].get("speech")]
+    has_timing = any(sp.get("wpm") for sp in speech_turns_all)
     if agg["avg_eye_contact_pct"] is not None and agg["avg_eye_contact_pct"] >= 70:
         strengths.append(f"Good eye contact ({agg['avg_eye_contact_pct']}%)")
-    if agg["avg_fillers_per_100_words"] <= 3:
+    if agg["avg_fillers_per_100_words"] <= 3 and has_timing:
         strengths.append("Clean delivery with few filler words")
-    if scores["communication"] >= 75:
+    if scores["communication"] >= 75 and has_timing:
         strengths.append("Clear, well-paced communication")
     weak = [f"Weak on {t}" for t in agg["weak_topics"]]
     weak += [t["tag"].split(":", 1)[1].replace("-", " ").capitalize() for t in tags if t["category"] in ("communication", "behavioral", "confidence")]
@@ -119,6 +121,9 @@ async def build_and_store(providers: ProviderRegistry, session: Dict[str, Any]) 
         "ats": await ats_card(providers.llm, profile, session["role"]),
         "rejection": rejection_note(scores["irs"], session["company"], session["role"], agg),
         "persona_is_simulation": session["persona"] == "biased",
+        "notes": ([] if has_timing else [
+            "Answers were typed, so pace, pauses and confidence could not be measured. Confidence is a neutral estimate; "
+            "answer by voice for a real reading."]),
     }
     store.save_scores(session["id"], technical=scores["technical"], communication=scores["communication"],
                       confidence=scores["confidence"], behavioral=scores["behavioral"], irs=scores["irs"],

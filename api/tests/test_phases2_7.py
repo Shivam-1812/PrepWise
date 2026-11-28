@@ -290,3 +290,31 @@ def test_debrief_and_seed(env):
             assert bad["score"] < 3
 
     asyncio.run(go())
+
+
+def test_typed_only_session_reports_estimated_confidence(env):
+    user, h = env
+
+    async def go():
+        async with client() as c:
+            await import_resume(c, h)
+            await make_plan(c, h, rounds=["Technical", "HR"])
+            sid, _ = await run_interview(c, h)  # typed answers: duration_sec=0 would be sent as 30 here, so force typed below
+            rep = (await c.post("/interview/end", headers=h, json={"session_id": sid})).json()
+            return rep
+
+    asyncio.run(go())
+
+    async def typed():
+        async with client() as c:
+            s = (await c.post("/interview/start", headers=h, json={})).json()
+            q = s["current_question"]
+            while q:
+                t = (await c.post("/interview/turn", headers=h, json={
+                    "session_id": s["session_id"], "transcript": good_answer(q), "duration_sec": 0})).json()
+                q = t["next_question"]
+            return (await c.post("/interview/end", headers=h, json={"session_id": s["session_id"]})).json()
+
+    rep = asyncio.run(typed())
+    assert rep["scores"]["confidence"] == 50.0 and rep["notes"]
+    assert not any("well-paced" in x for x in rep["strengths"])

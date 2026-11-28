@@ -21,3 +21,6 @@ api/storage_data/
 *.log
 .DS_Store
 Thumbs.db
+
+# Copied from node_modules by web/scripts/copy-mediapipe.mjs (postinstall)
+web/public/mediapipe/

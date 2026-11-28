@@ -6,13 +6,20 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "postinstall": "node scripts/copy-mediapipe.mjs"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.9",
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "@monaco-editor/react": "^4.7.0",
     "lucide-react": "^0.453.0",
     "next": "14.2.15",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.92.0",
+    "recharts": "^3.11.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",

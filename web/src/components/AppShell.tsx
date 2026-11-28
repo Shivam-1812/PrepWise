@@ -8,6 +8,7 @@ import {
   BarChart3,
   CalendarClock,
   FileUser,
+  Info,
   LogIn,
   LogOut,
   Mic,
@@ -39,6 +40,7 @@ const NAV_ITEMS = [
   { href: "/planner", label: "2. Prep Planner", icon: CalendarClock },
   { href: "/interview", label: "3. Live Interview", icon: Mic },
   { href: "/report", label: "4. IRS Report", icon: BarChart3 },
+  { href: "/about", label: "About", icon: Info },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -93,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
                 <span>PrepWise</span>
                 <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">
-                  Phase 1
+                  Prototype
                 </span>
               </Link>
 

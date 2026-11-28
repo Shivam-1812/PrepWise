@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     gemini_api_key: str = ""
 
+    llm_cache: str = "fallback"  # off | fallback | prefer (see providers/llm_cache.py)
+
     stt_provider: str = "mock"
     tts_provider: str = "browser"
     code_runner_provider: str = "local"

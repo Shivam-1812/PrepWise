@@ -43,7 +43,9 @@ def turn_metrics(turn: Dict[str, Any]) -> Dict[str, Any]:
     }
     if speech:
         out["communication"] = turn_communication_score(speech)
-        out["confidence_index"] = confidence_index(eye, speech)
+        out["timed"] = speech.get("wpm") is not None
+        if out["timed"]:  # typed answers carry no timing, so they say nothing about confidence
+            out["confidence_index"] = confidence_index(eye, speech)
         out["fillers_per_100_words"] = speech["fillers_per_100_words"]
         out["star_score"] = speech.get("star_score")
         out["structure"] = speech["structure"]
@@ -59,10 +61,11 @@ def aggregate_session(turns: List[Dict[str, Any]]) -> Dict[str, Any]:
     technical = _mean([m["score"] * 10 for m in technical_turns or metrics])
     communication = _mean([m["communication"] for m in with_speech])
 
-    weights = [max(m["duration_sec"], 1.0) for m in with_speech]
-    confidence = (
-        sum(m["confidence_index"] * w for m, w in zip(with_speech, weights)) / sum(weights) if with_speech else 0.0
-    )
+    timed = [m for m in with_speech if "confidence_index" in m]
+    weights = [max(m["duration_sec"], 1.0) for m in timed]
+    confidence_estimated = not timed
+    # No spoken (timed) answers: use a neutral 50 and flag it rather than invent a high score.
+    confidence = sum(m["confidence_index"] * w for m, w in zip(timed, weights)) / sum(weights) if timed else 50.0
 
     star = [0.5 * m["star_score"] + 0.5 * m["score"] * 10 for m in hr_turns if m.get("star_score") is not None]
     behavioral = _mean(star) if star else _mean([m["structure"] for m in with_speech])
@@ -98,6 +101,7 @@ def aggregate_session(turns: List[Dict[str, Any]]) -> Dict[str, Any]:
         "radar": radar,
         "weak_topics": weak_topics,
         "strong_topics": strong_topics,
+        "confidence_estimated": confidence_estimated,
         "avg_eye_contact_pct": round(_mean(eye_values), 1) if eye_values else None,
         "avg_fillers_per_100_words": round(_mean([m["fillers_per_100_words"] for m in with_speech]), 2),
         "breakdown": {"weights": IRS_WEIGHTS, "turn_metrics": metrics},

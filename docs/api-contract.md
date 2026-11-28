@@ -110,17 +110,42 @@ Response: the profile, with `baseline_score` (0-100) and `baseline_feedback`
 
 ---
 
-## Planned Endpoints (Phases 2–7)
+## Phases 2-7 Implemented Endpoints
 
-- **Phase 2 (Planner)**:
-  - `POST /planner/generate` — Generate day-by-day prep plan + round config
-  - `GET /planner/{user_id}` — Retrieve latest prep plan
-- **Phase 3 & 4 (Live Interview & Coding)**:
-  - `POST /interview/start` — Initialize session (with top weaknesses injected)
-  - `POST /interview/turn` — Submit candidate answer + telemetry, get next question & evaluation
-  - `POST /interview/code/run` — Execute code via `CodeRunner` (Judge0) and review
-  - `POST /interview/end` — Finalize session, run analysis & memory updates
-- **Phase 5–7 (Analysis, Memory & Report)**:
-  - `GET /report/{session_id}` — Get IRS, radar metrics, Failure Replay, roadmap
-  - `GET /report/{session_id}/pdf` — Download WeasyPrint PDF report
-  - `GET /memory/{user_id}` — Get recurring weaknesses panel
+All except `/planner/options` need `Authorization: Bearer <token>`. Errors are `{"detail": "..."}`
+(401 auth, 403 other user's data, 404 not found / no report yet, 409 wrong state, 413 too large, 422 validation).
+
+### Planner
+- `GET /planner/options` -> `{companies:[{id,label,culture}], roles, rounds, personas:[{id,label,blurb}], bias_traits}`
+- `POST /planner/generate` `{company, role, rounds[], persona, interview_date?, bias_trait?}` -> plan:
+  `{id, company, role, rounds, persona, culture, plan:{summary, num_days, generated_by:"llm|template", days:[{day,focus,tasks[]}]},
+  session_config:{rounds, persona, culture, question_budget, starting_difficulty, ...}}`
+  Plan length = days until `interview_date` clamped to 1-14 (7 if no date).
+- `GET /planner/{user_id}` -> latest plan (404 if none).
+
+### Interview
+- `POST /interview/start` `{plan_id?}` -> session view `{session_id, status, difficulty, schedule[], question_budget, turn_index,
+  current_question, memory_applied[], weaknesses[], transcript[], event_counts, config}` (409 if no plan).
+  `current_question = {id, text, topic, round, difficulty, kind:"spoken|coding", problem|null, source:"resume|bank|llm"}`;
+  for `coding`, `problem = {id,title,statement,input_format,output_format,examples[2],hidden_test_count,starter_code:{python,javascript,java,cpp}}`.
+- `POST /interview/turn` `{session_id, transcript, duration_sec, eye_contact_pct?, pause_count?, words?[{w,start,end}], interrupted?}` ->
+  `{turn_index, evaluation:{score,correct:"true|partial|false",feedback,topic}, speech:{wpm,filler_count,fillers_per_100_words,pause_count,...},
+  confident, transition:{previous,new,behaviour,topic_switch}, difficulty, done, next_question|null, memory_applied[]}`.
+  `duration_sec = 0` means a typed answer (no pace/confidence data). On a coding question the turn is the spoken explanation;
+  the code score comes from the last `/interview/code/run` for that question (70% tests, 30% explanation).
+  Client "pause" = gap >= 1 s between recognition events; the server uses the 2 s rule only when `words` timestamps are supplied.
+- `POST /interview/code/run` `{session_id, language: python|javascript|java|cpp, source_code}` ->
+  `{passed,total,pass_ratio,results[{passed,hidden,stdout,expected,stderr,error,runtime_ms}],review,followup_question,runner}`.
+  Only the first 2 tests reveal input/expected; the rest are hidden.
+- `POST /interview/event` `{session_id, type: paste|tab_switch}` -> `{counts}`
+- `GET /interview/session/{id}` -> session view (use to resume after refresh). `GET /interview/sessions` -> list with `irs` when ended.
+- `POST /interview/end` `{session_id}` -> report (idempotent; also writes memory tags). 409 if no turns.
+
+### Report, memory, demo
+- `GET /report/{session_id}` -> `{irs, scores:{technical,communication,confidence,behavioral}, radar{technical,communication,confidence,problem_solving,domain_knowledge},
+  strengths[], weak_areas[], per_question[], difficulty_path[], failure_replay[], roadmap[], memory_tags[], ats, rejection, integrity, notes[], ...}`
+  `IRS = 0.40*technical + 0.30*communication + 0.20*confidence + 0.10*behavioral`. Inputs are stored in `scores.breakdown_json`.
+- `GET /report/{session_id}/pdf` -> `application/pdf`
+- `POST /report/{session_id}/debrief` `{reply?}` -> `{rejection:{triggered,message,reasons}, review|null}`
+- `GET /memory/{user_id}` -> `{weaknesses:[{tag,category,count,last_seen_at,details}]}`
+- `POST /demo/seed` (development only) -> `{session_id, created}`; loads a sample candidate with a finished session (idempotent).

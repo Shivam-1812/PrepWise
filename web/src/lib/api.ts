@@ -29,7 +29,7 @@ export interface LLMTestResponse {
   reply: string;
 }
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+export async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
     headers: {
@@ -111,7 +111,7 @@ export interface ProfileResponse {
   updated_at: string;
 }
 
-async function authedRequest<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+export async function authedRequest<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
   const isForm = init.body instanceof FormData;
   const res = await fetch(`${API_BASE_URL}${path}`, {
     ...init,

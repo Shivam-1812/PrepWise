@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from config import Settings
 from providers.base import CodeRunner, LLMClient, STTClient, Storage, Store, TTSClient
 from providers.code_runner import Judge0CodeRunner, LocalCodeRunner, MockCodeRunner
+from providers.llm_cache import CachingLLMClient
 from providers.llm import AnthropicLLMClient, GeminiLLMClient, MockLLMClient, OpenAILLMClient
 from providers.storage import LocalStorage
 from providers.store import SQLiteStore
@@ -33,6 +34,13 @@ def build_llm_client(settings: Settings) -> LLMClient:
     return MockLLMClient(model=settings.llm_model)
 
 
+def _maybe_cached(llm: LLMClient, settings: Settings) -> LLMClient:
+    mode = settings.llm_cache.lower()
+    if mode == "off" or llm.provider_name == "mock":
+        return llm
+    return CachingLLMClient(llm, f"{settings.storage_dir}/llm_cache.json", mode)
+
+
 def build_code_runner(settings: Settings) -> CodeRunner:
     provider = settings.code_runner_provider.lower()
     if provider == "judge0":
@@ -44,7 +52,7 @@ def build_code_runner(settings: Settings) -> CodeRunner:
 
 def build_providers(settings: Settings) -> ProviderRegistry:
     return ProviderRegistry(
-        llm=build_llm_client(settings),
+        llm=_maybe_cached(build_llm_client(settings), settings),
         stt=MockSTTClient(),
         tts=BrowserTTSClient(),
         code_runner=build_code_runner(settings),
