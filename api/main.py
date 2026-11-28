@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from config import get_settings
+from profile.router import build_router as build_profile_router
 from providers import ProviderRegistry, build_providers
 
 settings = get_settings()
@@ -39,6 +40,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.include_router(build_profile_router(lambda: providers))
 
 
 class DemoLoginRequest(BaseModel):

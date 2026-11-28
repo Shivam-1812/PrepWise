@@ -109,3 +109,23 @@ class Store(ABC):
     @abstractmethod
     def get_user(self, user_id: str) -> Optional[Dict[str, Any]]:
         """Fetch a user by ID."""
+
+    @abstractmethod
+    def save_profile(
+        self,
+        user_id: str,
+        *,
+        source_type: str,
+        raw_text: str,
+        parsed: Dict[str, Any],
+        skill_check: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Create or replace the user's profile (resets the baseline)."""
+
+    @abstractmethod
+    def get_profile(self, user_id: str) -> Optional[Dict[str, Any]]:
+        """Fetch the user's profile with JSON columns decoded."""
+
+    @abstractmethod
+    def save_baseline(self, user_id: str, score: float, feedback: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Store the baseline communication score on the user's profile."""

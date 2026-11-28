@@ -93,7 +93,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
                 <span>PrepWise</span>
                 <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">
-                  Phase 0
+                  Phase 1
                 </span>
               </Link>
 

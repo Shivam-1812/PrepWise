@@ -64,13 +64,54 @@ Response `200`:
 
 ---
 
-## Planned Endpoints (Phases 1–7)
+## Phase 1 Implemented Endpoints (Profile, Resume, Baseline)
 
-- **Phase 1 (Profile & Resume)**:
-  - `POST /profile/resume` — Upload resume PDF, parse structured profile + skill truthfulness check
-  - `POST /profile/linkedin` — Parse pasted LinkedIn text or exported PDF
-  - `GET /profile/{user_id}` — Get stored profile, flagged skills, baseline score
-  - `POST /profile/baseline` — Submit baseline chat transcript/text for fluency scoring
+All require `Authorization: Bearer <token>` from `/auth/demo-login`. Errors return `{"detail": "<message>"}`:
+401 not signed in, 400 no input, 413 file > 5 MB, 415 not a PDF, 422 unreadable PDF / answer too short,
+403 other user's profile, 404 no profile yet, 409 baseline before profile.
+
+One profile per user; re-uploading replaces it and resets the baseline.
+
+### `POST /profile/resume` (multipart: `file` = PDF)
+### `POST /profile/linkedin` (multipart: `text` = pasted profile text, or `file` = LinkedIn PDF export)
+Response `200` (same shape for `GET /profile/{user_id}` and `POST /profile/baseline`):
+```json
+{
+  "id": "prf_ab12cd34ef",
+  "user_id": "usr_...",
+  "source_type": "resume_pdf | linkedin_pdf | linkedin_text",
+  "parsed": {
+    "name": "", "email": "", "summary": "",
+    "education": [{"school": "", "degree": "", "year": ""}],
+    "experience": [{"company": "", "role": "", "duration": "", "description": ""}],
+    "skills": [""],
+    "projects": [{"name": "", "description": "", "tech": [""]}]
+  },
+  "skill_check": {
+    "skills": [{"skill": "Rust", "evidence_found": false, "depth": "shallow|ok|strong", "note": ""}],
+    "flagged": ["...subset of skills with no evidence or depth=shallow..."],
+    "checked_by": "llm | heuristic",
+    "parsed_by": "llm | heuristic"
+  },
+  "baseline_score": null,
+  "baseline_feedback": {},
+  "updated_at": "..."
+}
+```
+`heuristic` means no live LLM key was configured (or its output was invalid), so rule-based parsing was used.
+
+### `GET /profile/{user_id}`
+Own profile only; 404 until a resume or LinkedIn import exists.
+
+### `POST /profile/baseline`
+Request: `{"text": "<transcript, >= 15 words>", "duration_sec": 20}` (`duration_sec` optional; enables pace scoring).
+Response: the profile, with `baseline_score` (0-100) and `baseline_feedback`
+`{overall, fluency, vocabulary, filler_score, filler_rate_per_100_words, words_per_minute, word_count, filler_count, scored_on, tips[]}`.
+
+---
+
+## Planned Endpoints (Phases 2–7)
+
 - **Phase 2 (Planner)**:
   - `POST /planner/generate` — Generate day-by-day prep plan + round config
   - `GET /planner/{user_id}` — Retrieve latest prep plan

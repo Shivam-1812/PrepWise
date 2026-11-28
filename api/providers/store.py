@@ -3,6 +3,7 @@
 import sqlite3
 import uuid
 from contextlib import contextmanager
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
@@ -169,3 +170,64 @@ class SQLiteStore(Store):
         with self.connection() as conn:
             row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
             return dict(row) if row else None
+
+    @staticmethod
+    def _decode_profile(row: sqlite3.Row) -> Dict[str, Any]:
+        data = dict(row)
+        return {
+            "id": data["id"],
+            "user_id": data["user_id"],
+            "source_type": data["source_type"],
+            "parsed": json.loads(data["parsed_json"]),
+            "skill_check": json.loads(data["flagged_skills_json"]),
+            "baseline_score": data["baseline_score"],
+            "baseline_feedback": json.loads(data["baseline_feedback_json"]),
+            "created_at": data["created_at"],
+            "updated_at": data["updated_at"],
+        }
+
+    def save_profile(
+        self,
+        user_id: str,
+        *,
+        source_type: str,
+        raw_text: str,
+        parsed: Dict[str, Any],
+        skill_check: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        now = _utc_now()
+        with self.connection() as conn:
+            existing = conn.execute("SELECT id, created_at FROM profiles WHERE user_id = ?", (user_id,)).fetchone()
+            values = (source_type, raw_text, json.dumps(parsed), json.dumps(skill_check), now)
+            if existing:
+                conn.execute(
+                    "UPDATE profiles SET source_type=?, raw_text=?, parsed_json=?, flagged_skills_json=?, "
+                    "baseline_score=NULL, baseline_feedback_json='{}', updated_at=? WHERE id=?",
+                    (*values, existing["id"]),
+                )
+                profile_id = existing["id"]
+            else:
+                profile_id = f"prf_{uuid.uuid4().hex[:10]}"
+                conn.execute(
+                    "INSERT INTO profiles (id, user_id, source_type, raw_text, parsed_json, flagged_skills_json, "
+                    "created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (profile_id, user_id, source_type, raw_text, json.dumps(parsed), json.dumps(skill_check), now, now),
+                )
+            row = conn.execute("SELECT * FROM profiles WHERE id = ?", (profile_id,)).fetchone()
+            return self._decode_profile(row)
+
+    def get_profile(self, user_id: str) -> Optional[Dict[str, Any]]:
+        with self.connection() as conn:
+            row = conn.execute("SELECT * FROM profiles WHERE user_id = ?", (user_id,)).fetchone()
+            return self._decode_profile(row) if row else None
+
+    def save_baseline(self, user_id: str, score: float, feedback: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        with self.connection() as conn:
+            cur = conn.execute(
+                "UPDATE profiles SET baseline_score=?, baseline_feedback_json=?, updated_at=? WHERE user_id=?",
+                (score, json.dumps(feedback), _utc_now(), user_id),
+            )
+            if cur.rowcount == 0:
+                return None
+            row = conn.execute("SELECT * FROM profiles WHERE user_id = ?", (user_id,)).fetchone()
+            return self._decode_profile(row)
